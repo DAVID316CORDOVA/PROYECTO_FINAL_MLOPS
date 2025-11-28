@@ -1,0 +1,15 @@
+# Logs Airflow
+logs/
+*/logs/
+
+# MinIO internal system folders
+minio/.minio.sys/
+minio/data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual envs
+.env
+venv/
