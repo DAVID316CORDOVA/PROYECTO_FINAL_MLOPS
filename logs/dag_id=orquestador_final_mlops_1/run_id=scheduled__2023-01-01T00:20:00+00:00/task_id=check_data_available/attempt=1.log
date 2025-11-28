@@ -1,0 +1,20 @@
+[2025-11-27T21:35:55.728+0000] {taskinstance.py:1125} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: orquestador_final_mlops_1.check_data_available scheduled__2023-01-01T00:20:00+00:00 [queued]>
+[2025-11-27T21:35:55.740+0000] {taskinstance.py:1125} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orquestador_final_mlops_1.check_data_available scheduled__2023-01-01T00:20:00+00:00 [queued]>
+[2025-11-27T21:35:55.741+0000] {taskinstance.py:1331} INFO - Starting attempt 1 of 2
+[2025-11-27T21:35:55.758+0000] {taskinstance.py:1350} INFO - Executing <Task(BranchPythonOperator): check_data_available> on 2023-01-01 00:20:00+00:00
+[2025-11-27T21:35:55.772+0000] {standard_task_runner.py:57} INFO - Started process 799 to run task
+[2025-11-27T21:35:55.782+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'orquestador_final_mlops_1', 'check_data_available', 'scheduled__2023-01-01T00:20:00+00:00', '--job-id', '45', '--raw', '--subdir', 'DAGS_FOLDER/orquesta.py', '--cfg-path', '/tmp/tmpe4zc4n0y']
+[2025-11-27T21:35:55.789+0000] {standard_task_runner.py:85} INFO - Job 45: Subtask check_data_available
+[2025-11-27T21:35:55.885+0000] {task_command.py:410} INFO - Running <TaskInstance: orquestador_final_mlops_1.check_data_available scheduled__2023-01-01T00:20:00+00:00 [running]> on host c6ce7c481e1e
+[2025-11-27T21:35:56.062+0000] {taskinstance.py:1568} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='orquestador_final_mlops_1' AIRFLOW_CTX_TASK_ID='check_data_available' AIRFLOW_CTX_EXECUTION_DATE='2023-01-01T00:20:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2023-01-01T00:20:00+00:00'
+[2025-11-27T21:35:56.065+0000] {logging_mixin.py:149} INFO -  Verificando disponibilidad de datos en la API...
+[2025-11-27T21:35:56.081+0000] {logging_mixin.py:149} INFO -  Error verificando API: 400 Client Error: Bad Request for url: http://10.43.100.103:8000/data?group_number=7&day=Tuesday
+[2025-11-27T21:35:56.081+0000] {logging_mixin.py:149} INFO -  Asumiendo que hay datos (error de conexión)
+[2025-11-27T21:35:56.081+0000] {logging_mixin.py:149} INFO -  API tiene datos - Continuando con ETL + ML
+[2025-11-27T21:35:56.082+0000] {python.py:183} INFO - Done. Returned value was: truncate_temp_raw
+[2025-11-27T21:35:56.082+0000] {python.py:216} INFO - Branch callable return truncate_temp_raw
+[2025-11-27T21:35:56.083+0000] {skipmixin.py:161} INFO - Following branch truncate_temp_raw
+[2025-11-27T21:35:56.083+0000] {skipmixin.py:221} INFO - Skipping tasks ['skip_etl_go_to_ml']
+[2025-11-27T21:35:56.154+0000] {taskinstance.py:1368} INFO - Marking task as SUCCESS. dag_id=orquestador_final_mlops_1, task_id=check_data_available, execution_date=20230101T002000, start_date=20251127T213555, end_date=20251127T213556
+[2025-11-27T21:35:56.194+0000] {local_task_job_runner.py:232} INFO - Task exited with return code 0
+[2025-11-27T21:35:56.287+0000] {taskinstance.py:2674} INFO - 0 downstream tasks scheduled from follow-on schedule check

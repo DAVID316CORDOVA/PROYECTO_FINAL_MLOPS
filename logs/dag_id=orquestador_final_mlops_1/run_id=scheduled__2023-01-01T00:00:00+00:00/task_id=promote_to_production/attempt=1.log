@@ -1,0 +1,41 @@
+[2025-11-27T21:20:10.709+0000] {taskinstance.py:1125} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: orquestador_final_mlops_1.promote_to_production scheduled__2023-01-01T00:00:00+00:00 [queued]>
+[2025-11-27T21:20:10.730+0000] {taskinstance.py:1125} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orquestador_final_mlops_1.promote_to_production scheduled__2023-01-01T00:00:00+00:00 [queued]>
+[2025-11-27T21:20:10.730+0000] {taskinstance.py:1331} INFO - Starting attempt 1 of 2
+[2025-11-27T21:20:10.766+0000] {taskinstance.py:1350} INFO - Executing <Task(PythonOperator): promote_to_production> on 2023-01-01 00:00:00+00:00
+[2025-11-27T21:20:10.782+0000] {standard_task_runner.py:57} INFO - Started process 397 to run task
+[2025-11-27T21:20:10.788+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'orquestador_final_mlops_1', 'promote_to_production', 'scheduled__2023-01-01T00:00:00+00:00', '--job-id', '19', '--raw', '--subdir', 'DAGS_FOLDER/orquesta.py', '--cfg-path', '/tmp/tmpp3z9dv87']
+[2025-11-27T21:20:10.794+0000] {standard_task_runner.py:85} INFO - Job 19: Subtask promote_to_production
+[2025-11-27T21:20:10.882+0000] {task_command.py:410} INFO - Running <TaskInstance: orquestador_final_mlops_1.promote_to_production scheduled__2023-01-01T00:00:00+00:00 [running]> on host c6ce7c481e1e
+[2025-11-27T21:20:11.009+0000] {taskinstance.py:1568} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='orquestador_final_mlops_1' AIRFLOW_CTX_TASK_ID='promote_to_production' AIRFLOW_CTX_EXECUTION_DATE='2023-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2023-01-01T00:00:00+00:00'
+[2025-11-27T21:20:11.011+0000] {logging_mixin.py:149} INFO - ================================================================================
+[2025-11-27T21:20:11.011+0000] {logging_mixin.py:149} INFO -  PROMOCIÓN A PRODUCTION
+[2025-11-27T21:20:11.011+0000] {logging_mixin.py:149} INFO - ================================================================================
+[2025-11-27T21:20:11.483+0000] {logging_mixin.py:149} INFO -  MLflow configurado:
+[2025-11-27T21:20:11.484+0000] {logging_mixin.py:149} INFO -    Tracking URI: http://mlflow_serv:5000
+[2025-11-27T21:20:11.484+0000] {logging_mixin.py:149} INFO -    MinIO: http://minio:9000
+[2025-11-27T21:20:11.485+0000] {logging_mixin.py:149} INFO -    Experimento: house_price_prediction
+[2025-11-27T21:20:11.485+0000] {logging_mixin.py:149} INFO - 
+ Buscando versiones de 'HousePriceModel'...
+[2025-11-27T21:20:11.541+0000] {logging_mixin.py:149} INFO - ✓ Encontradas 1 versiones
+[2025-11-27T21:20:11.541+0000] {logging_mixin.py:149} INFO - 
+ Evaluando modelos...
+[2025-11-27T21:20:11.564+0000] {logging_mixin.py:149} INFO -    Versión 1: RMSE=64766.8593, R²=0.1630, Stage=None
+[2025-11-27T21:20:11.564+0000] {logging_mixin.py:149} INFO - 
+ MEJOR MODELO:
+[2025-11-27T21:20:11.564+0000] {logging_mixin.py:149} INFO -    Versión: 1
+[2025-11-27T21:20:11.564+0000] {logging_mixin.py:149} INFO -    RMSE: 64766.8593
+[2025-11-27T21:20:11.565+0000] {logging_mixin.py:149} INFO -    R²: 0.1630
+[2025-11-27T21:20:11.565+0000] {logging_mixin.py:149} INFO - 
+ Promoviendo a Production...
+[2025-11-27T21:20:11.709+0000] {logging_mixin.py:149} INFO - 
+ MODELO PROMOVIDO:
+[2025-11-27T21:20:11.710+0000] {logging_mixin.py:149} INFO -    HousePriceModel v1 → Production
+[2025-11-27T21:20:11.710+0000] {logging_mixin.py:149} INFO -     Ver en: http://mlflow_serv:5000/#/models/HousePriceModel/versions/1
+[2025-11-27T21:20:11.711+0000] {logging_mixin.py:149} INFO - 
+================================================================================
+[2025-11-27T21:20:11.711+0000] {logging_mixin.py:149} INFO -  PROMOCIÓN COMPLETADA
+[2025-11-27T21:20:11.711+0000] {logging_mixin.py:149} INFO - ================================================================================
+[2025-11-27T21:20:11.712+0000] {python.py:183} INFO - Done. Returned value was: None
+[2025-11-27T21:20:11.727+0000] {taskinstance.py:1368} INFO - Marking task as SUCCESS. dag_id=orquestador_final_mlops_1, task_id=promote_to_production, execution_date=20230101T000000, start_date=20251127T212010, end_date=20251127T212011
+[2025-11-27T21:20:11.773+0000] {local_task_job_runner.py:232} INFO - Task exited with return code 0
+[2025-11-27T21:20:11.805+0000] {taskinstance.py:2674} INFO - 0 downstream tasks scheduled from follow-on schedule check
